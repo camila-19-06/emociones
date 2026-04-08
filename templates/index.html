@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision IA | Reconocimiento Facial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <div class="video-container">
+            <div class="scan-line"></div>
+            <img class="video-feed" src="{{ url_for('video_feed') }}" alt="Cámara en Vivo">
+
+            <div style="position: absolute; bottom: 20px; left: 20px;">
+                <div class="status-badge">
+                    <div class="dot active"></div>
+                    <span>SISTEMA ACTIVO • 60 FPS</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="data-panel">
+            <header>
+                <h1 class="accent-text">Vision IA</h1>
+                <p class="subtitle">Reconocimiento facial</p>
+            </header>
+
+            <div class="glass-card">
+                <div class="card-title">
+                    <ion-icon name="happy-outline"></ion-icon>
+                    <span>Emoción Predominante</span>
+                </div>
+                <div class="card-value" id="emotion-val">Esperando...</div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <span>Género Estimado</span>
+                </div>
+                <div class="card-value" id="gender-val">Esperando...</div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    <span>Edad Aproximada</span>
+                </div>
+                <div class="card-value" id="age-val"><span id="age-num">0</span> años</div>
+            </div>
+
+            <div class="glass-card" style="margin-top: auto; border-style: dashed;">
+                <div class="card-title">
+                    <ion-icon name="pulse-outline"></ion-icon>
+                    <span>Estado del Motor IA</span>
+                </div>
+                <div id="status-text" style="font-size: 0.9rem; color: #10b981;">Conectado a DeepFace.v2</div>
+            </div>
+
+            <div style="font-size: 0.7rem; color: #64748b; text-align: center; margin-top: 10px;">
+                PROYECTO MACHINE LEARNING • UNIDAD 1
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
